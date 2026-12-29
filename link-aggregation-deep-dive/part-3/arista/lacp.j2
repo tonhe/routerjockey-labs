@@ -1,0 +1,19 @@
+{% set prio = {'sw1': {'Ethernet1': 127, 'Ethernet2': 127, 'Ethernet3': 0},
+               'sw2': {'Ethernet1': 127, 'Ethernet2': 0,   'Ethernet3': 127}} %}
+interface Ethernet1-3
+   shutdown
+!
+interface Port-Channel1
+   switchport
+   port-channel max-links 2
+!
+{% for ifname, p in prio[inventory_hostname].items() %}
+interface {{ ifname }}
+   switchport
+   lacp port-priority {{ p }}
+   channel-group 1 mode active
+!
+{% endfor %}
+interface Ethernet1-3
+   no shutdown
+!

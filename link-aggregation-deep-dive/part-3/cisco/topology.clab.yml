@@ -1,0 +1,21 @@
+# Two Catalyst 9000v switches, three links, one port-channel capped at two links.
+#
+#   link A = sw1 Gi1/0/1 <-> sw2 Gi1/0/1   port priority 127 / 127
+#   link B = sw1 Gi1/0/2 <-> sw2 Gi1/0/2   port priority 127 / 0
+#   link C = sw1 Gi1/0/3 <-> sw2 Gi1/0/3   port priority 0   / 127
+name: lacp9k
+topology:
+  kinds:
+    cisco_cat9kv:
+      image: vrnetlab/cisco_cat9kv:17.18.02
+  nodes:
+    sw1:
+      kind: cisco_cat9kv
+      startup-config: sw1.cfg
+    sw2:
+      kind: cisco_cat9kv
+      startup-config: sw2.cfg
+  links:
+    - endpoints: ["sw1:Gi1/0/1", "sw2:Gi1/0/1"]
+    - endpoints: ["sw1:Gi1/0/2", "sw2:Gi1/0/2"]
+    - endpoints: ["sw1:Gi1/0/3", "sw2:Gi1/0/3"]

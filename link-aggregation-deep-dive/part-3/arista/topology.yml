@@ -1,0 +1,27 @@
+# Two Arista cEOS switches, three links, one port-channel capped at two links.
+#
+#   link A = sw1 Et1 <-> sw2 Et1   port priority 127 / 127
+#   link B = sw1 Et2 <-> sw2 Et2   port priority 127 / 0
+#   link C = sw1 Et3 <-> sw2 Et3   port priority 0   / 127
+#
+# lacp.j2 holds the port-channel config and netlab applies it to both switches.
+name: lacp3
+provider: clab
+defaults.device: eos
+
+nodes:
+  sw1:
+    config: [ lacp ]
+  sw2:
+    config: [ lacp ]
+
+links:
+- sw1:
+  sw2:
+  prefix: False
+- sw1:
+  sw2:
+  prefix: False
+- sw1:
+  sw2:
+  prefix: False

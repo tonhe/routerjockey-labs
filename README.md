@@ -11,6 +11,7 @@ The labs run under [netlab](https://netlab.tools/) with containerlab. Vendor ima
 | [Docker Compose for Your Home Lab](https://routerjockey.com/series/docker-compose-for-your-home-lab/) | [`docker-compose-for-your-home-lab/`](docker-compose-for-your-home-lab/) |
 | [Git for Network Engineers](https://routerjockey.com/series/git-for-network-engineers/) | [`git-for-network-engineers/`](git-for-network-engineers/) |
 | [Labs as Code](https://routerjockey.com/series/labs-as-code/) | [`labs-as-code/`](labs-as-code/) |
+| [Link Aggregation Deep Dive](https://routerjockey.com/series/link-aggregation-deep-dive/) | [`link-aggregation-deep-dive/`](link-aggregation-deep-dive/) |
 
 New series land here as they publish.
 

@@ -1,0 +1,23 @@
+provider: clab
+module: [ ospf, bgp ]
+
+nodes:
+  r1:
+    device: iol
+    bgp.as: 65000
+  r2:
+    device: vjunos-router
+    bgp.as: 65000
+  sw1:
+    device: ioll2
+    module: [ ospf ]
+  r3:
+    device: eos
+    module: [ bgp ]
+    bgp.as: 65100
+
+links:
+- r1-r2
+- r1-sw1
+- r2-sw1
+- r2-r3
